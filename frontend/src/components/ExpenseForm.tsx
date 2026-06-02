@@ -9,6 +9,7 @@ import { TextField, SelectBox, Button, Modal } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 import { CategoryForm } from "./CategoryForm";
 import { COLORS } from "../constants/colors";
+import { formatDate } from "../utils/expenseUtils";
 
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -142,6 +143,7 @@ export function ExpenseForm({
           value={formData.date}
           onChange={(e) => handleChange("date", e.target.value)}
           error={errors.date}
+          max={formatDate(new Date())}
           fullWidth
           required
         />
