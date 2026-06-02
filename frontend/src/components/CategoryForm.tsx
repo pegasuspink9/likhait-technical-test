@@ -58,6 +58,7 @@ export const CategoryForm: React.FC<CategoryFormProps> = ({
         type="text"
         placeholder="e.g. Subscriptions, Gifts"
         value={name}
+        autoFocus
         onChange={(e) => {
           setName(e.target.value);
           if (error) setError(null);

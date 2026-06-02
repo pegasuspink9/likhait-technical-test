@@ -26,6 +26,7 @@ export function ExpenseForm({
 }: ExpenseFormProps) {
   const [categories, setCategories] = useState<Array<{ id: number; name: string }>>([]);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
+  const selectRef = React.useRef<HTMLSelectElement>(null);
 
   const { formData, errors, isSubmitting, handleChange, handleSubmit } =
     useExpenseForm({
@@ -90,7 +91,16 @@ export function ExpenseForm({
           step="0.01"
           placeholder="0.00"
           value={formData.amount}
+          autoFocus
           onChange={(e) => handleChange("amount", e.target.value)}
+          onBlur={() => {
+            if (formData.amount) {
+              const val = parseFloat(formData.amount);
+              if (!isNaN(val) && val > 0) {
+                handleChange("amount", val.toFixed(2));
+              }
+            }
+          }}
           error={errors.amount}
           fullWidth
           required
@@ -102,6 +112,19 @@ export function ExpenseForm({
           placeholder="Enter description"
           value={formData.description}
           onChange={(e) => handleChange("description", e.target.value)}
+          onBlur={() => {
+            if (formData.description.trim() && selectRef.current) {
+              try {
+                if (typeof selectRef.current.showPicker === 'function') {
+                  selectRef.current.showPicker();
+                } else {
+                  selectRef.current.focus();
+                }
+              } catch (e) {
+                selectRef.current.focus();
+              }
+            }
+          }}
           error={errors.description}
           fullWidth
           required
@@ -113,6 +136,7 @@ export function ExpenseForm({
               label="Category"
               options={categoryOptions}
               value={formData.category}
+              selectRef={selectRef}
               onChange={(e) => handleChange("category", e.target.value)}
               error={errors.category}
               fullWidth
