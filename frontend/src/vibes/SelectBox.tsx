@@ -10,6 +10,7 @@ interface SelectBoxProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   error?: string;
   fullWidth?: boolean;
   options: Array<{ value: string; label: string }>;
+  selectRef?: React.Ref<HTMLSelectElement>;
 }
 
 export function SelectBox({
@@ -17,6 +18,7 @@ export function SelectBox({
   error,
   fullWidth = false,
   options,
+  selectRef,
   ...props
 }: SelectBoxProps) {
   const containerStyle: React.CSSProperties = {
@@ -53,7 +55,7 @@ export function SelectBox({
   return (
     <div style={containerStyle}>
       {label && <label style={labelStyle}>{label}</label>}
-      <select style={selectStyle} {...props}>
+      <select ref={selectRef} style={selectStyle} {...props}>
         <option value="">Select...</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
